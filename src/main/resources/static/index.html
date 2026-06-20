@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraryOS — Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-book-half"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">LibraryOS</span>
+        <span class="brand-tagline">Management System</span>
+      </div>
+    </div>
+
+    <div class="sidebar-spines" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-link active">
+        <i class="bi bi-grid-1x2-fill"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="add-book.html" class="nav-link">
+        <i class="bi bi-plus-circle-fill"></i>
+        <span>Add Book</span>
+      </a>
+      <a href="view-books.html" class="nav-link">
+        <i class="bi bi-collection-fill"></i>
+        <span>View Books</span>
+      </a>
+      <a href="search-book.html" class="nav-link">
+        <i class="bi bi-search"></i>
+        <span>Search Book</span>
+      </a>
+      <a href="available-books.html" class="nav-link">
+        <i class="bi bi-bookmark-check-fill"></i>
+        <span>Available Books</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+        <div class="admin-info">
+          <span class="admin-name">Administrator</span>
+          <span class="admin-role">Library Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Top bar (mobile) -->
+  <header class="topbar d-flex d-lg-none">
+    <button class="btn-hamburger" id="sidebarToggle"><i class="bi bi-list"></i></button>
+    <span class="topbar-title">LibraryOS</span>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <p class="page-eyebrow">Welcome back</p>
+        <h1 class="page-title">Library Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <span class="live-badge"><span class="live-dot"></span>Live</span>
+        <span class="date-badge" id="currentDate"></span>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-sm-4">
+        <div class="stat-card stat-total">
+          <div class="stat-icon"><i class="bi bi-journals"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">Total Books</span>
+            <span class="stat-value" id="totalBooks">0</span>
+            <span class="stat-sub">in the collection</span>
+          </div>
+          <div class="stat-bar" style="--fill:100%"></div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="stat-card stat-available">
+          <div class="stat-icon"><i class="bi bi-bookmark-check"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">Available Books</span>
+            <span class="stat-value" id="availableBooks">0</span>
+            <span class="stat-sub">ready to issue</span>
+          </div>
+          <div class="stat-bar" style="--fill:73%"></div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-4">
+        <div class="stat-card stat-issued">
+          <div class="stat-icon"><i class="bi bi-bookmark-dash"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">Issued Books</span>
+            <span class="stat-value" id="issuedBooks">0</span>
+            <span class="stat-sub">currently out</span>
+          </div>
+          <div class="stat-bar" style="--fill:27%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-label">Quick Actions</div>
+    <div class="quick-actions mb-4">
+      <a href="add-book.html" class="qa-btn qa-add">
+        <i class="bi bi-plus-circle"></i>
+        <span>Add New Book</span>
+      </a>
+      <a href="view-books.html" class="qa-btn qa-view">
+        <i class="bi bi-collection"></i>
+        <span>View All Books</span>
+      </a>
+      <a href="search-book.html" class="qa-btn qa-search">
+        <i class="bi bi-search"></i>
+        <span>Search Book</span>
+      </a>
+      <a href="available-books.html" class="qa-btn qa-avail">
+        <i class="bi bi-bookmark-check"></i>
+        <span>Available Books</span>
+      </a>
+    </div>
+
+    <!-- Activity & Info Row -->
+    <div class="row g-4">
+      <div class="col-12 col-lg-7">
+        <div class="content-card">
+          <div class="content-card-header">
+            <span class="content-card-title"><i class="bi bi-clock-history"></i> Recent Activity</span>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item activity-issue">
+              <div class="activity-dot"></div>
+              <div class="activity-info">
+                <span class="activity-action">Book Issued</span>
+                <span class="activity-detail">Clean Code — ID #1041</span>
+              </div>
+              <span class="activity-time">2 min ago</span>
+            </div>
+            <div class="activity-item activity-return">
+              <div class="activity-dot"></div>
+              <div class="activity-info">
+                <span class="activity-action">Book Returned</span>
+                <span class="activity-detail">Design Patterns — ID #0892</span>
+              </div>
+              <span class="activity-time">18 min ago</span>
+            </div>
+            <div class="activity-item activity-add">
+              <div class="activity-dot"></div>
+              <div class="activity-info">
+                <span class="activity-action">Book Added</span>
+                <span class="activity-detail">The Pragmatic Programmer — ID #1042</span>
+              </div>
+              <span class="activity-time">1 hr ago</span>
+            </div>
+            <div class="activity-item activity-remove">
+              <div class="activity-dot"></div>
+              <div class="activity-info">
+                <span class="activity-action">Book Removed</span>
+                <span class="activity-detail">Introduction to Algorithms — ID #0204</span>
+              </div>
+              <span class="activity-time">3 hr ago</span>
+            </div>
+            <div class="activity-item activity-issue">
+              <div class="activity-dot"></div>
+              <div class="activity-info">
+                <span class="activity-action">Book Issued</span>
+                <span class="activity-detail">Refactoring — ID #0774</span>
+              </div>
+              <span class="activity-time">5 hr ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="content-card h-100">
+          <div class="content-card-header">
+            <span class="content-card-title"><i class="bi bi-pie-chart-fill"></i> Collection Overview</span>
+          </div>
+          <div class="donut-wrapper">
+            <svg viewBox="0 0 120 120" class="donut-chart">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e9ecef" stroke-width="14"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#E8A835" stroke-width="14"
+                stroke-dasharray="229 314" stroke-dashoffset="78" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#2563EB" stroke-width="14"
+                stroke-dasharray="85 314" stroke-dashoffset="-151" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct" id="donutPct">0%</span>
+              <span class="donut-sub">Available</span>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#E8A835"></span>
+              <span class="legend-label">Available</span>
+              <span class="legend-val" id="availableLegend">0</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#2563EB"></span>
+              <span class="legend-label">Issued</span>
+              <span class="legend-val" id="issuedLegend">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

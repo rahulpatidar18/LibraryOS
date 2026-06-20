@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraryOS — Search Book</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-book-half"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">LibraryOS</span>
+        <span class="brand-tagline">Management System</span>
+      </div>
+    </div>
+    <div class="sidebar-spines" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="../index.html"        class="nav-link"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+      <a href="add-book.html"        class="nav-link"><i class="bi bi-plus-circle-fill"></i><span>Add Book</span></a>
+      <a href="view-books.html"      class="nav-link"><i class="bi bi-collection-fill"></i><span>View Books</span></a>
+      <a href="search-book.html"     class="nav-link active"><i class="bi bi-search"></i><span>Search Book</span></a>
+      <a href="available-books.html" class="nav-link"><i class="bi bi-bookmark-check-fill"></i><span>Available Books</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+        <div class="admin-info">
+          <span class="admin-name">Administrator</span>
+          <span class="admin-role">Library Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar d-flex d-lg-none">
+    <button class="btn-hamburger" id="sidebarToggle"><i class="bi bi-list"></i></button>
+    <span class="topbar-title">Search Book</span>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <p class="page-eyebrow">Library Catalogue</p>
+        <h1 class="page-title">Search Books</h1>
+      </div>
+    </div>
+
+    <!-- Search Hero -->
+    <div class="search-hero mb-4">
+      <h2 class="search-hero-title">Find any book instantly</h2>
+      <p class="search-hero-sub">Search by Book ID or Book Title using your existing backend methods</p>
+
+      <!-- Tabs -->
+      <div class="search-tabs" id="searchTabs">
+        <button class="search-tab active" data-tab="id" onclick="switchTab('id', this)">
+          <i class="bi bi-hash me-1"></i> Search by ID
+        </button>
+        <button class="search-tab" data-tab="title" onclick="switchTab('title', this)">
+          <i class="bi bi-fonts me-1"></i> Search by Title
+        </button>
+      </div>
+
+      <!-- Search by ID -->
+      <div id="searchById" class="search-input-wrap">
+        <input type="number" id="searchIdInput" placeholder="Enter Book ID…" min="1"
+               onkeydown="if(event.key==='Enter') performSearch()"/>
+        <button class="btn-search" onclick="performSearch()">
+          <i class="bi bi-search me-1"></i> Search
+        </button>
+      </div>
+
+      <!-- Search by Title (hidden) -->
+      <div id="searchByTitle" class="search-input-wrap" style="display:none;">
+        <input type="text" id="searchTitleInput" placeholder="Enter book title or keyword…"
+               onkeydown="if(event.key==='Enter') performSearch()"/>
+        <button class="btn-search" onclick="performSearch()">
+          <i class="bi bi-search me-1"></i> Search
+        </button>
+      </div>
+    </div>
+
+    <!-- Result area -->
+    <div id="resultArea">
+
+      <!-- Default state -->
+      <div id="defaultState" class="content-card" style="padding:48px; text-align:center;">
+        <div style="font-size:56px; color:#DDD; margin-bottom:16px;"><i class="bi bi-search"></i></div>
+        <div style="font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--ink); margin-bottom:8px;">
+          Start your search
+        </div>
+        <div style="font-size:14px; color:var(--slate);">
+          Enter a Book ID or title above and press Search
+        </div>
+      </div>
+
+      <!-- Loading state -->
+      <div id="searchLoading" style="display:none;">
+        <div class="content-card" style="padding:32px;">
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="skeleton" style="height:22px; width:50%;"></div>
+            <div class="skeleton" style="height:14px; width:30%;"></div>
+            <div class="skeleton" style="height:14px; width:70%;"></div>
+            <div class="skeleton" style="height:14px; width:60%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result found -->
+      <div id="searchResult" style="display:none;">
+        <div class="search-result-card">
+          <div class="result-hero">
+            <div class="result-book-icon" id="resIcon"><i class="bi bi-book"></i></div>
+            <div>
+              <div class="result-title" id="resTitle"></div>
+              <div class="result-author" id="resAuthor"></div>
+            </div>
+            <div style="margin-left:auto;">
+              <span class="status-badge" id="resBadge"></span>
+            </div>
+          </div>
+          <div class="result-details">
+            <div class="detail-cell">
+              <div class="detail-key">Book ID</div>
+              <div class="detail-value" id="resId"></div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-key">Book Type</div>
+              <div class="detail-value" id="resType"></div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-key">Status</div>
+              <div class="detail-value" id="resStatus"></div>
+            </div>
+            <div class="detail-cell">
+              <div class="detail-key">Author</div>
+              <div class="detail-value" id="resAuthorFull"></div>
+            </div>
+          </div>
+          <div style="padding:18px 24px; display:flex; gap:10px; flex-wrap:wrap; border-top:1px solid rgba(15,30,60,0.06);">
+            <button class="btn-action btn-issue"  id="resIssueBtn"  onclick="issueFromSearch()"><i class="bi bi-bookmark-dash"></i> Issue</button>
+            <button class="btn-action btn-return" id="resReturnBtn" onclick="returnFromSearch()" style="display:none;"><i class="bi bi-bookmark-check"></i> Return</button>
+            <button class="btn-action btn-delete" onclick="deleteFromSearch()"><i class="bi bi-trash3"></i> Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Not found state -->
+      <div id="notFoundState" style="display:none;">
+        <div class="empty-state content-card" style="padding:56px 24px;">
+          <div class="empty-icon"><i class="bi bi-question-circle"></i></div>
+          <div class="empty-title">Book Not Found</div>
+          <div class="empty-text" id="notFoundText">No book was found with that ID. Please check and try again.</div>
+          <div class="empty-action">
+            <a href="add-book.html" class="btn-primary-custom"><i class="bi bi-plus-circle"></i> Add New Book</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search-book.js"></script>
+</body>
+</html>

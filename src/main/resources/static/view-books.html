@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LibraryOS — View Books</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="bi bi-book-half"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">LibraryOS</span>
+        <span class="brand-tagline">Management System</span>
+      </div>
+    </div>
+    <div class="sidebar-spines" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html"        class="nav-link"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></a>
+      <a href="add-book.html"        class="nav-link"><i class="bi bi-plus-circle-fill"></i><span>Add Book</span></a>
+      <a href="view-books.html"      class="nav-link active"><i class="bi bi-collection-fill"></i><span>View Books</span></a>
+      <a href="search-book.html"     class="nav-link"><i class="bi bi-search"></i><span>Search Book</span></a>
+      <a href="available-books.html" class="nav-link"><i class="bi bi-bookmark-check-fill"></i><span>Available Books</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="admin-badge">
+        <div class="admin-avatar"><i class="bi bi-person-fill"></i></div>
+        <div class="admin-info">
+          <span class="admin-name">Administrator</span>
+          <span class="admin-role">Library Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <header class="topbar d-flex d-lg-none">
+    <button class="btn-hamburger" id="sidebarToggle"><i class="bi bi-list"></i></button>
+    <span class="topbar-title">View Books</span>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <div>
+        <p class="page-eyebrow">Library Collection</p>
+        <h1 class="page-title">All Books</h1>
+      </div>
+      <a href="add-book.html" class="btn-primary-custom">
+        <i class="bi bi-plus-circle"></i> Add Book
+      </a>
+    </div>
+
+    <!-- Loading skeleton -->
+    <div id="tableLoading" class="table-card mb-4" style="padding:24px;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="skeleton" style="height:18px; width:40%;"></div>
+        <div class="skeleton" style="height:14px; width:80%;"></div>
+        <div class="skeleton" style="height:14px; width:70%;"></div>
+        <div class="skeleton" style="height:14px; width:85%;"></div>
+        <div class="skeleton" style="height:14px; width:60%;"></div>
+        <div class="skeleton" style="height:14px; width:75%;"></div>
+      </div>
+    </div>
+
+    <!-- Table (hidden until loaded) -->
+    <div class="table-card" id="tableWrap" style="display:none;">
+      <div class="table-toolbar">
+        <div>
+          <div class="table-toolbar-title">Book Collection</div>
+          <div style="font-size:12px; color:var(--slate); margin-top:2px;" id="tableCount">Loading…</div>
+        </div>
+        <div class="table-search-wrap">
+          <i class="bi bi-search search-icon"></i>
+          <input type="text" id="tableFilter" placeholder="Filter books…" oninput="filterTable()"/>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="books-table">
+          <thead>
+            <tr>
+              <th>Book ID</th>
+              <th>Book Name</th>
+              <th>Author</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody">
+            <!-- Rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state (inside table area, shown when no results) -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon"><i class="bi bi-bookshelf"></i></div>
+        <div class="empty-title">No Books Found</div>
+        <div class="empty-text">No books match your filter. Try a different search term.</div>
+        <div class="empty-action">
+          <button class="btn-secondary-custom" onclick="document.getElementById('tableFilter').value=''; filterTable();">
+            <i class="bi bi-arrow-counterclockwise"></i> Clear Filter
+          </button>
+        </div>
+      </div>
+
+      <div class="table-footer" id="tableFooter">
+        <span id="footerInfo">Showing all books</span>
+        <div class="pagination-custom" id="paginationWrap"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/view-books.js"></script>
+</body>
+</html>
